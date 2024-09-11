@@ -36,7 +36,7 @@ class Player {
   constructor(x, y, color = null) {
     this.x = x;
     this.y = y;
-    this.isFacingLeft = false;
+    this.facingDirection = 1;  // 1 right, -1 left
     this.sprite = new PlayerSprite(this, color);
     this.ANIMATION_IDLE = 'idle';
     this.ANIMATION_JUMP = 'jump';
@@ -47,7 +47,6 @@ class Player {
     this.sprite.render(this.x, this.y);
   }
   update() {
-
   }
 }
 
@@ -132,7 +131,7 @@ class PlayerSprite {
 
     const sprite = this.animationStateMap.get(this.player.animationState) ?? this.idle;
     
-    if (this.player.isFacingLeft) {
+    if (this.player.facingDirection < 0) {
       ctx.scale(-1, 1);  // invert x
       // need to make a new x Position because scaling flips the whole thing around
       const scaledPos = -1 * (this.player.x + sprite.width);  
